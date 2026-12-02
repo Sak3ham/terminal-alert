@@ -357,6 +357,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px;
 }
 .out-note { font-size: 13px; color: #a1a1a6; }
+.out-remove { margin-top: 20px; }
 
 .check { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 500; cursor: pointer; }
 .check input {

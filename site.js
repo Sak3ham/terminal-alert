@@ -282,6 +282,9 @@
     }, 1800);
   }
   copyCommand.addEventListener("click", () => copy(copyCommand, commandText(buildCommand()), "Copy"));
+  const uninstallEl = $("#uninstall-command");
+  uninstallEl.textContent = `curl -fsSL ${INSTALL_URL.replace(/install(\.sh)?$/, "uninstall$1")} | bash`;
+  $("#copy-uninstall").addEventListener("click", (e) => copy(e.currentTarget, uninstallEl.textContent, "Copy"));
   $("#copy-prompt").addEventListener("click", (e) => copy(e.currentTarget, $("#prompt-text").textContent, "Copy prompt"));
 
   // ---- story deck -------------------------------------------------------

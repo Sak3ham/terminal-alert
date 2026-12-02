@@ -1,9 +1,12 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/install", "destination": "/install.sh" }],
+  "rewrites": [
+    { "source": "/install", "destination": "/install.sh" },
+    { "source": "/uninstall", "destination": "/uninstall.sh" }
+  ],
   "headers": [
     {
-      "source": "/install.sh",
+      "source": "/(un)?install.sh",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
     }
   ]

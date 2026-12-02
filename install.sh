@@ -65,9 +65,9 @@ if [ -z "$SRC" ]; then
 fi
 
 mkdir -p "$DIR/sounds"
-cp "$SRC/alert.sh" "$SRC/settings.js" "$SRC/prompt.md" "$DIR/"
+cp "$SRC/alert.sh" "$SRC/settings.js" "$SRC/prompt.md" "$SRC/uninstall.sh" "$DIR/"
 cp "$SRC"/sounds/*.wav "$SRC"/sounds/*.mp3 "$DIR/sounds/"   # custom sounds already there are kept
-chmod +x "$DIR/alert.sh"
+chmod +x "$DIR/alert.sh" "$DIR/uninstall.sh"
 ALERT="$DIR/alert.sh"
 
 # ---- current choices, so re-running the installer keeps them ---------------
@@ -242,4 +242,5 @@ case ":$PATH:" in
   *":$HOME/.local/bin:"*) echo "Change anything later with: terminal-alert" ;;
   *) echo "Change anything later with: $ALERT" ;;
 esac
+echo "Remove it any time with:    curl -fsSL https://terminal-alert.vercel.app/uninstall | bash"
 wait

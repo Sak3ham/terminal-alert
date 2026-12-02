@@ -18,6 +18,14 @@ The installer asks three things: when to alert you, which sound, and how loud. T
 
 macOS only for now. Nothing else to install: no Node, no Python, no Homebrew.
 
+## Uninstall
+
+```bash
+curl -fsSL https://terminal-alert.vercel.app/uninstall | bash
+```
+
+One line, same as installing. It removes the hooks from `~/.claude/settings.json` (backing the file up first), the ask-first rule if the installer added it, the `terminal-alert` command and `~/.terminal-alert`. It works even if the command is missing or the install is half gone. Restart Claude Code afterwards.
+
 ## What it alerts you about
 
 Pick any combination, each with its own sound:

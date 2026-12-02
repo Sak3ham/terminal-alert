@@ -22,6 +22,7 @@
     <nav aria-label="Site">
       <a href="#ask-first" class="nav-save">Ask-first prompt <span class="nav-chip">saves tokens</span></a>
       <a href="#how">How it works</a>
+      <a href="#uninstall">Uninstall</a>
       <a href="https://github.com/Sak3ham/terminal-alert">GitHub</a>
     </nav>
   </header>
@@ -121,6 +122,17 @@
           <label class="check"><input type="checkbox" id="ask-first-flag"><span>Also make Claude ask before it builds</span></label>
         </div>
       </div>
+
+      <div class="out out-remove" id="uninstall">
+        <div class="out-head">
+          <h3>Want it gone? One line removes everything</h3>
+          <button class="copy" id="copy-uninstall" type="button">Copy</button>
+        </div>
+        <pre class="command"><code id="uninstall-command">curl -fsSL https://terminal-alert.vercel.app/uninstall | bash</code></pre>
+        <div class="out-foot">
+          <p class="out-note">Takes out the hooks, sounds, command and ask-first rule. Your other Claude settings stay as they are.</p>
+        </div>
+      </div>
     </section>
 
     <section class="prompt-section" id="ask-first">
@@ -162,7 +174,7 @@
           <div><dt>Use your own sound</dt><dd>Drop a .wav or .mp3 into <code>~/.terminal-alert/sounds</code></dd></div>
           <div><dt>Headphones in</dt><dd>It plays in the headphones, not the speakers</dd></div>
           <div><dt>Do Not Disturb</dt><dd>Does not silence it</dd></div>
-          <div><dt>Remove everything</dt><dd><code>terminal-alert uninstall</code></dd></div>
+          <div><dt>Remove everything</dt><dd><a href="#uninstall">One line</a>, or <code>terminal-alert uninstall</code></dd></div>
           <div><dt>Runs on</dt><dd>macOS, for now</dd></div>
         </dl>
       </div>

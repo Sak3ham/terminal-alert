@@ -160,15 +160,8 @@ cmd_status() {
 }
 
 cmd_uninstall() {
-  osascript -l JavaScript "$DIR/settings.js" remove "$SETTINGS" "$DIR/alert.sh" $EVENTS
-  # Take the ask-first rule back out of CLAUDE.md if the installer added it.
-  local md="${CLAUDE_MD:-$HOME/.claude/CLAUDE.md}"
-  if grep -q 'terminal-alert:ask-first' "$md" 2>/dev/null; then
-    sed -i '' '/<!-- terminal-alert:ask-first -->/,/<!-- \/terminal-alert:ask-first -->/d' "$md"
-  fi
-  rm -f "$HOME/.local/bin/terminal-alert"
-  rm -rf "$DIR"
-  echo "terminal-alert removed."
+  # One uninstaller for both routes: this command and the curl one-liner.
+  exec bash "$DIR/uninstall.sh"
 }
 
 usage() {
