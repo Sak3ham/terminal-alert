@@ -6,7 +6,11 @@
   ],
   "headers": [
     {
-      "source": "/(un)?install.sh",
+      "source": "/install.sh",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/uninstall.sh",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
     }
   ]
